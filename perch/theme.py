@@ -10,6 +10,8 @@ QPushButton, QLineEdit, QComboBox, QPlainTextEdit {
 }
 QPushButton:hover, QLineEdit:focus, QPlainTextEdit:focus { border-color: #ffb079; }
 QPushButton:disabled { color: #898997; }
+QPushButton#handle { border: none; background: transparent; font-size: 18px; font-weight: bold; padding: 0; }
+QPushButton#handle:hover { color: #ffb079; }
 QPushButton#primary, QPushButton:checked { background: #ffb079; color: #231910; font-weight: 700; }
 QPushButton#orb { border-radius: 27px; padding: 0px; background: #191a21; border: 2px solid #ffb079; }
 QTextEdit { background: #13141b; border: 0; border-radius: 13px; padding: 9px; }

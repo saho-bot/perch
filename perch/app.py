@@ -72,15 +72,14 @@ class Perch(QWidget):
 
         title = Handle()
         title.clicked.connect(self.toggle)
-        row(title, None, button("New", self.reset), button("Hide", self.toggle),
-            button("Quit", self.close))
+        self.new_chat = button("New", self.reset)
+        row(title, None, self.new_chat, button("Hide", self.toggle), button("Quit", self.close))
         self.connection = button("", self.configure)
         box.addWidget(self.connection)
         self.chat = QTextEdit()
         self.chat.setReadOnly(True)
         self.chat.setAcceptRichText(False)
-        self.chat.setPlaceholderText("Ask from any app.\n\nChoose a connection above. "
-                                     "To include your screen, use Snip and review the image first.")
+        self.chat.setPlaceholderText("What are you working on?\n\nAsk a question, or use Snip to show me part of your screen.")
         box.addWidget(self.chat, 1)
         self.copy = button("Copy reply", self.copy_reply)
         self.state = label("", "state")
@@ -108,7 +107,7 @@ class Perch(QWidget):
             self.shortcuts.append(QShortcut(key, self, activated=call))
         self.reset()
         area = self.screen().availableGeometry()
-        self.setFixedSize(398, min(585, area.height() - 12))
+        self.setFixedSize(398, max(380, min(585, area.height() - 12)))
         self.move(area.right() - self.width() - 24, area.bottom() - self.height() - 24)
         self.fit()
         self.hotkey = False
@@ -160,7 +159,7 @@ class Perch(QWidget):
         collapse = self.stack.currentIndex() == 0
         self.stack.setCurrentIndex(1 if collapse else 0)
         height = min(585, self.screen().availableGeometry().height() - 12)
-        self.setFixedSize(56 if collapse else 398, 56 if collapse else height)
+        self.setFixedSize(56 if collapse else 398, 56 if collapse else max(380, height))
         self.move(edge - QPoint(self.width() - 1, self.height() - 1))
         self.fit()
         if not collapse:
@@ -196,12 +195,12 @@ class Perch(QWidget):
         else:
             self.thumbnail.clear()
         state = "One image attached" if self.image else "Text only"
-        self.state.setText("Waiting for reply…" if self.busy else state)
+        self.state.setText("Waiting for reply…" if self.busy else "●  " + state)
         self.note.setText("Stop discards the reply. The request has left Perch." if self.busy
                           else f"To {self.provider}  ·  Up to 4 prior text exchanges")
         self.chat.setHtml("".join(
             f'<p style="color:#{color}"><b>{who}</b></p>'
-            f'<p style="white-space:pre-wrap">{escape(body)}</p>'
+            f'<p style="white-space:pre-wrap;line-height:125%">{escape(body)}</p>'
             for who, color, body in self.entries))
         self.chat.verticalScrollBar().setValue(self.chat.verticalScrollBar().maximum())
 
@@ -270,6 +269,9 @@ class Perch(QWidget):
         png, self.image = self.image, None
         self.entries.append(("You  +  image" if png else "You", "ffb079", prompt))
         self.refresh()
+        self.dispatch(prompt, png)
+
+    def dispatch(self, prompt, png):
         args = (self.bus, self.ticket, self.provider, self.model,
                 self.keys.get(self.provider), self.turns[-8:], prompt, png)
         Thread(target=fetch, args=args, daemon=True).start()

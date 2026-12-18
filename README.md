@@ -4,9 +4,23 @@
 
 A tiny desktop chat that stays above your work. Drag it to a corner, ask a question, then fold it back into a button.
 
-**[Download source ZIP](https://github.com/saho-bot/perch/archive/refs/heads/main.zip)** · [Connect a desktop AI app](docs/bridge.md) · [Privacy](#what-leaves-your-computer) · [Contribute](CONTRIBUTING.md)
+**[Download source ZIP](https://github.com/saho-bot/perch/archive/refs/heads/main.zip)** · [Connect a desktop AI app](docs/bridge.md) · [Skill ZIP](https://github.com/saho-bot/perch/raw/refs/heads/main/docs/Perch-Skill.zip) · [Privacy](#what-leaves-your-computer)
 
 Early source release · Python 3.11–3.14 · MIT
+
+![Perch demo with a scripted answer. Select a Python error and ask about the index.](docs/demo.gif)
+
+*Illustrated walkthrough with a scripted reply. The skill ZIP contains instructions and requires the desktop connector below.*
+
+## Use your existing AI chat
+
+Download and extract the repository, install Python 3.12, and close your AI app. Run **Connect Perch.cmd** on Windows or `python3 connect.py` from the extracted folder on macOS or Linux. Choose Claude Desktop (Windows or macOS) or Codex. Review the paths, confirm, and reopen the host. For Claude, upload the generated **Perch-Skill.zip** in your custom skill settings if available. Codex gets the skill during setup.
+
+> Open Perch for a floating chat. Show your answers in the widget and keep it open for follow-ups.
+
+The host calls `perch_chat` to receive a message and `perch_reply` to show the answer. Each invitation lasts 45 seconds. The widget pauses when the host stops calling. Ask your host to resume it. [Connection details, limitations and uninstall](docs/bridge.md)
+
+Using regular ChatGPT? The local tool works with Codex, including Codex signed in with ChatGPT. Uploading a skill to ChatGPT alone cannot start a desktop process. For standalone chat use the API or Ollama below.
 
 ## Try it in a minute
 
@@ -21,9 +35,9 @@ Picture a spreadsheet with a broken formula and a column of customer names. Clic
 | Ollama | Install [Ollama](https://ollama.com/download), start it and run `ollama pull gemma3:4b`. Choose the same model in Perch. | Perch, with local inference for local models |
 | OpenAI | An [API key](https://platform.openai.com/api-keys) or `OPENAI_API_KEY` | Perch |
 | Claude | An [Anthropic API key](https://platform.claude.com/) or `ANTHROPIC_API_KEY` | Perch |
-| Claude Desktop or Codex | [Optional MCP tool](docs/bridge.md) and a compatible host | Your existing AI chat |
+| Claude Desktop or Codex | [Optional MCP tools and skill](docs/bridge.md) | Perch for floating chat, or the host for a standalone screenshot |
 
-The code is free. Provider APIs may charge separately from chat plans. The widget uses API access or Ollama. It does not import browser cookies or sign into an existing ChatGPT or Claude session. The optional bridge lets the host request a single reviewed image using its own connection.
+The code is free. Provider APIs may charge separately from chat plans. Standalone mode uses API access or Ollama. The bridge uses your host's existing model and plan. Perch does not import browser cookies.
 
 ## Make it yours
 
@@ -35,6 +49,8 @@ The code is free. Provider APIs may charge separately from chat plans. The widge
 - **Paste image** reads an image from the clipboard only on that click. This is useful on Wayland and with built-in screen clipping tools.
 
 ## What leaves your computer
+
+In connected mode the host receives your submitted question and optional reviewed image, and controls conversation history. Perch cannot verify which chat sent an invitation. Only respond to invitations you requested. The table below describes standalone mode.
 
 | Action | Data flow |
 | --- | --- |

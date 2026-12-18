@@ -9,9 +9,9 @@ if errorlevel 1 (
   py -3 -m venv .venv || goto fail
 )
 :install
-if exist ".venv\perch-ready-010" goto launch
+if exist ".venv\perch-ready-020" goto launch
 ".venv\Scripts\python.exe" -m pip install . || goto fail
-type nul > ".venv\perch-ready-010"
+type nul > ".venv\perch-ready-020"
 :launch
 start "" ".venv\Scripts\pythonw.exe" -m perch
 exit /b 0

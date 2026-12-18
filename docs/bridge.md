@@ -1,8 +1,21 @@
-# Share one screenshot with a desktop chat
+# Connect a floating chat
 
-The optional local MCP server adds a single tool named `share_screen_once`. Use it from a host that accepts stdio tools and image results. The provider and the conversation stay in the host. There is no localhost web server.
+The optional MCP server works with local stdio hosts that accept image results. It uses the host's selected model and credentials. There is no listening web server.
 
-## Install
+## Guided install
+
+Install Python 3.12, extract Perch to a permanent folder, quit your host and run **Connect Perch.cmd** on Windows or `python3 connect.py` from that folder on macOS or Linux. The installer shows the paths before editing settings. It preserves other servers and backs up an existing configuration on first change. The Claude option targets the standard desktop config path. If your installation uses another location, use the manual instructions below.
+
+- **Claude Desktop** on macOS or Windows. After setup, add the generated **Perch-Skill.zip** in Claude's custom skills area if available. The bridge also works by explicitly requesting the tools without uploading the instructions.
+- **Codex** on a local desktop. Setup copies [the skill](../skills/perch/SKILL.md) to `~/.agents/skills/perch/`. Choose the model inside Codex. You can sign into Codex with ChatGPT. The normal ChatGPT web chat cannot run this local stdio server by uploading a ZIP.
+
+Reopen the host. Try “Open Perch for a floating chat and keep it open for follow-ups.” Approve tools when your host prompts. Ask in the widget, attach a reviewed image if useful, and choose Send. The MCP host gets the question and optional image. Its answer returns as plain text via a matching turn ID. Perch does not send your standalone history.
+
+A `perch_chat` invitation waits up to 45 seconds for a submission. The host calls `perch_reply` to display its answer. For continuous mode the skill requests up to five turns, subject to host limits. If paused, request another invitation in the host. Quit closes the local panel. Start a fresh conversation in the host to clear its context. Avoid simultaneous Perch conversations in the same server process.
+
+To uninstall, remove only the `perch` server entry from your host's config and remove the installed Perch skill. Restart the host before deleting the extracted folder. The installer keeps the original configuration backup alongside the config file with a `.before-perch` suffix if it changed an existing file.
+
+## Manual install
 
 From the extracted Perch directory, install the bridge into a virtual environment. If the launcher already created `.venv`, skip the first line.
 
@@ -42,7 +55,7 @@ args = ["-I", "-m", "perch.bridge"]
 tool_timeout_sec = 90
 ```
 
-## Use
+## Screenshot only
 
 Ask your host “Use Perch once and explain the error I select.” Approve the tool in the host if prompted. Choose a display and click **Take a screenshot for review**. Crop or black out details, then choose **Share with MCP client**. Decline or cancel returns no pixels. Perch allows 75 seconds for the flow. Your host may time out earlier.
 

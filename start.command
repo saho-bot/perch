@@ -4,8 +4,8 @@ cd "$(dirname "$0")"
 if [ ! -x .venv/bin/python ]; then
     python3 -m venv .venv
 fi
-if [ ! -e .venv/perch-ready-010 ]; then
+if [ ! -e .venv/perch-ready-020 ]; then
     .venv/bin/python -m pip install .
-    touch .venv/perch-ready-010
+    touch .venv/perch-ready-020
 fi
 exec .venv/bin/python -m perch
