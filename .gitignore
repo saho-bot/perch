@@ -1,0 +1,15 @@
+.venv/
+.env*
+*.egg-info/
+__pycache__/
+dist/
+build/
+*.spec
+.DS_Store
+*.png
+*.key
+*.log
+*.pem
+*.zip
+.idea/
+.vscode/

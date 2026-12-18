@@ -1,0 +1,51 @@
+name: Package desktop app
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-22.04]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install ".[bundle]"
+      - run: python -m PyInstaller --noconfirm --windowed --onedir --name Perch run.py
+      - name: Include notices and package the app
+        shell: bash
+        run: |
+          cp LICENSE README.md THIRD_PARTY.md dist/
+          tar -czf Perch-${{ runner.os }}-${{ runner.arch }}.tar.gz -C dist .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Perch-${{ runner.os }}-${{ runner.arch }}
+          path: Perch-*.tar.gz
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: desktop
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: bundles
+          merge-multiple: true
+      - name: Attach archives and checksums to a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          cd bundles
+          sha256sum *.tar.gz > SHA256SUMS
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --title "Perch $TAG" --generate-notes *.tar.gz SHA256SUMS
