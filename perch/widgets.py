@@ -1,6 +1,6 @@
 import os
 from PySide6.QtCore import QPoint, QRectF, Qt, QSize, Signal
-from PySide6.QtGui import QColor, QIcon, QPainter, QPixmap
+from PySide6.QtGui import QColor, QIcon, QPainter, QPixmap, QPolygon
 from PySide6.QtWidgets import (
     QApplication, QComboBox, QDialog, QLabel, QLineEdit, QPlainTextEdit,
     QPushButton, QVBoxLayout,
@@ -14,13 +14,14 @@ def icon():
     p = QPainter(pix)
     p.setRenderHint(QPainter.RenderHint.Antialiasing)
     p.setPen(Qt.PenStyle.NoPen)
-    p.setBrush(QColor("#ffb079"))
-    p.drawRoundedRect(QRectF(8, 14, 80, 62), 28, 28)
-    from PySide6.QtGui import QPolygon
-    p.drawPolygon(QPolygon([QPoint(22, 64), QPoint(21, 88), QPoint(47, 69)]))
-    p.setBrush(QColor("#211b1c"))
-    for x in [30, 55]:
-        p.drawRoundedRect(QRectF(x, 32, 11, 25), 5, 5)
+    # Mirror docs/perch-mark.svg. The tail stays readable at tray size.
+    p.setBrush(QColor("#ff9b21"))
+    p.drawPolygon(QPolygon([QPoint(77, 31), QPoint(96, 38), QPoint(76, 47)]))
+    p.setBrush(QColor("#0c1231"))
+    p.drawPolygon(QPolygon([QPoint(25, 52), QPoint(2, 82), QPoint(51, 67)]))
+    p.drawEllipse(QRectF(22, 14, 62, 66))
+    p.setBrush(QColor("#ffffff"))
+    p.drawEllipse(QRectF(65, 29, 8.6, 8.6))
     p.end()
     return QIcon(pix)
 

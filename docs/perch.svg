@@ -1,40 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="410" viewBox="0 0 1160 410" role="img" aria-labelledby="title">
-<title id="title">Perch. A floating chat and its one-time capture flow, from screen selection to reply.</title>
-<defs>
-  <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#15171f"/><stop offset="1" stop-color="#262333"/></linearGradient>
-  <pattern id="dots" width="23" height="23" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#585361"/></pattern>
-  <g id="logo"><rect width="68" height="53" rx="22" fill="#ffb079"/><path d="M12 40v23l23-17" fill="#ffb079"/><path d="M24 19v15m20-15v15" stroke="#221c1b" stroke-linecap="round" stroke-width="9"/></g>
-</defs>
-<rect width="1160" height="410" rx="28" fill="url(#bg)"/>
-<rect x="514" width="634" height="410" rx="28" fill="url(#dots)" opacity=".6"/>
-<g font-family="Segoe UI,Arial,sans-serif" fill="#f7f2ed">
-  <use href="#logo" x="58" y="77"/>
-  <text x="145" y="133" font-size="75" font-weight="700" letter-spacing="-4">Perch</text>
-  <text x="58" y="211" font-size="36" font-weight="600">Ask without switching tabs.</text>
-  <text x="59" y="253" font-size="23" fill="#c3bfcc">Share only the pixels you choose.</text>
-  <text x="59" y="343" font-size="16" font-weight="600" letter-spacing="2" fill="#ffb079">OPENAI   /   CLAUDE   /   OLLAMA</text>
-  <rect x="599" y="70" width="310" height="237" rx="17" fill="#272936" stroke="#515363"/>
-  <g fill="#808197"><circle cx="624" cy="94" r="5"/><circle cx="641" cy="94" r="5"/><circle cx="658" cy="94" r="5"/></g>
-  <g font-family="monospace" font-size="17">
-    <text x="624" y="143" fill="#bfb6ff">total = 7 / 2</text>
-    <rect x="616" y="161" width="170" height="49" rx="6" fill="#ffb079" fill-opacity=".09" stroke="#ffb079" stroke-dasharray="6 4"/>
-    <text x="628" y="192" fill="#ffb079">7 // 2 → 3</text>
-    <text x="624" y="248" fill="#9795a8">print(total)</text>
-  </g>
-  <path d="M768 197l4 32 8-10 13-3z" fill="white" stroke="#181920" stroke-width="2"/>
-  <rect x="802" y="39" width="306" height="334" rx="24" fill="#191a21" stroke="#565464"/>
-  <use href="#logo" transform="translate(826 63) scale(.42)"/>
-  <text x="864" y="85" font-size="21" font-weight="700">Perch</text>
-  <text x="1038" y="84" font-size="15" fill="#bbb7c5">Hide</text>
-  <rect x="823" y="109" width="264" height="170" rx="12" fill="#101117"/>
-  <g font-size="17">
-    <text x="840" y="138" fill="#ffb079">You  +  image</text>
-    <text x="840" y="164">Why is this 3?</text>
-    <text x="840" y="203" fill="#a7e5c8">Perch</text>
-    <text x="840" y="229">// rounds down. Use / to</text>
-    <text x="840" y="252">get 3.5 instead.</text>
-  </g>
-  <text x="827" y="329" font-size="16" fill="#a7e5c8">●  Text only</text>
-  <rect x="1010" y="301" width="76" height="41" rx="10" fill="#ffb079"/>
-  <text x="1032" y="328" fill="#211c19" font-size="17" font-weight="bold">Ask</text>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="388" viewBox="0 0 1280 388">
+<title>Perch • A floating chat for your desktop</title>
+<defs><linearGradient id="sky" x2="1" y2="1"><stop stop-color="#f5f9ff"/><stop offset="1" stop-color="#dae7ff"/></linearGradient></defs>
+<rect width="1280" height="388" fill="url(#sky)" rx="28"/>
+<path fill="none" stroke="#3655ed" stroke-width="14" d="M-48 252Q48 186 137 260T286 232C344 116 144 124 191 245S395 405 524 443"/>
+<path fill="none" stroke="#3655ed" stroke-width="14" d="M938 -30C1243 181 905 250 959 124S1243 118 1311 220"/>
+<g transform="translate(366 79) scale(1.64)"><path fill="#ff9b21" d="M77 31L96 38L76 47Z"/><g fill="#0c1231"><path d="M25 52L2 82L51 67Z"/><ellipse cx="53" cy="47" rx="31" ry="33"/></g><circle cx="69.3" cy="33.3" r="4.3" fill="white"/></g>
+<text x="537" y="211" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="151" letter-spacing="-10" fill="#0c1231">Perch</text>
+<text x="640" y="288" font-family="Inter,Arial,sans-serif" text-anchor="middle" font-size="37" letter-spacing="-1.5" fill="#384667">A floating chat for your desktop</text>
+</svg>

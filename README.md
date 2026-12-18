@@ -8,9 +8,11 @@ A tiny desktop chat that stays above your work. Drag it to a corner, ask a quest
 
 Early source release · Python 3.11–3.14 · MIT
 
-![Perch demo with a scripted answer. Select a Python error and ask about the index.](docs/demo.gif)
+[![Perch in motion. The bird lands beside a menu, and the user selects a line to ask about it.](docs/demo.gif)](https://github.com/saho-bot/perch/raw/refs/heads/main/docs/Perch-Launch.mp4)
 
-*Illustrated walkthrough with a scripted reply. The skill ZIP contains instructions and requires the desktop connector below.*
+[Watch the 28-second launch film](https://github.com/saho-bot/perch/raw/refs/heads/main/docs/Perch-Launch.mp4) · [Animation source](motion/) · [Bird mark](docs/perch-mark.svg)
+
+The film uses a simplified interface and an illustrative reply. The skill ZIP contains instructions and requires the desktop connector below.
 
 ## Use your existing AI chat
 
@@ -24,7 +26,7 @@ Using regular ChatGPT? The local tool works with Codex, including Codex signed i
 
 ## Try it in a minute
 
-Picture a spreadsheet with a broken formula and a column of customer names. Click **Snip**, drag around the formula, black out anything private and choose **Attach once**. Ask “Why does this return zero?” Review the thumbnail and press **Send + image**. The next question starts in **Text only** mode.
+See something unfamiliar on a menu? Click **Snip**, drag around the item, black out anything private and choose **Attach once**. Ask “What’s an affogato?” Review the thumbnail and press **Send + image**. The next question starts in **Text only** mode.
 
 1. Install [Python](https://www.python.org/downloads/) and extract the ZIP. Python 3.12 is a good starting point.
 2. On Windows, double-click **Start Perch.cmd**. On macOS or Linux, open a terminal in the folder and run `sh start.command`. The first launch downloads dependencies into a private virtual environment.

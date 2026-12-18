@@ -267,7 +267,7 @@ class Perch(QWidget):
         self.ticket += 1
         self.busy = True
         png, self.image = self.image, None
-        self.entries.append(("You  +  image" if png else "You", "ffb079", prompt))
+        self.entries.append(("You  +  image" if png else "You", "445171", prompt))
         self.refresh()
         self.dispatch(prompt, png)
 
@@ -287,7 +287,7 @@ class Perch(QWidget):
             prompt = self.entries[-1][2]
             self.turns.extend([("user", prompt), ("assistant", text)])
             self.turns = self.turns[-8:]
-            self.entries.append((self.provider, "a7e5c8", text))
+            self.entries.append((self.provider, "2842cf", text))
             self.entries = self.entries[-40:]
             self.composer.clear()
         self.refresh()
